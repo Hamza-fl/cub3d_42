@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:38:07 by asebban           #+#    #+#             */
-/*   Updated: 2025/07/23 20:28:52 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/27 21:29:08 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,7 +149,7 @@ typedef struct s_game
 	int			draw_start;
 	int			draw_end;
 	int			line_height;
-	t_texture	textures[8];
+	t_texture	textures[15];
 	int			floor_color;
 	int			ceiling_color;
 	char		**map;
@@ -194,6 +194,9 @@ bool	allocate_map_matrix(char **raw_map_lines,
 			int map_line_count, int max_width, t_parsing *p);
 bool	parse_map_and_allocate(int fd, char *first_map_line, t_parsing *p);
 bool	ft_parsing(const char *filename, t_parsing *parsing);
+bool	check_interior_leaks(char **map_lines, int height, int width);
+bool	scan_and_locate_player(char **map_lines, int height, \
+	int width, t_parsing *p);
 void	ft_initialisation(t_parsing *p);
 int		ft_init_game(t_game *game, t_parsing *parsing);
 int		ft_game_loop(t_game *game);

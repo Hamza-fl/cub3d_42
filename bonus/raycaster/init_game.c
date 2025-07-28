@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/14 17:06:38 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/27 21:28:57 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,27 @@ void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
 	texture_paths[SOUTH_TEX] = parsing->so_texture;
 	texture_paths[WEST_TEX] = parsing->we_texture;
 	texture_paths[EAST_TEX] = parsing->ea_texture;
-	texture_paths[4] = "bonus/textures/weapon_1.xpm";
-	texture_paths[5] = "bonus/textures/weapon_2.xpm";
-	texture_paths[6] = "bonus/textures/weapon_3.xpm";
-	texture_paths[7] = "bonus/textures/door.xpm";
+	texture_paths[4] = "bonus/textures/door.xpm";
+	texture_paths[5] = "bonus/textures/weapon_holding.xpm";
+	texture_paths[6] = "bonus/textures/weapon_shooting_0.xpm";
+	texture_paths[7] = "bonus/textures/weapon_shooting_1.xpm";
+	texture_paths[8] = "bonus/textures/weapon_shooting_2.xpm";
+	texture_paths[9] = "bonus/textures/weapon_shooting_3.xpm";
+	texture_paths[10] = "bonus/textures/weapon_shooting_4.xpm";
+	texture_paths[11] = "bonus/textures/weapon_shooting_5.xpm";
+	texture_paths[12] = "bonus/textures/weapon_shooting_6.xpm";
+	texture_paths[13] = "bonus/textures/weapon_shooting_7.xpm";
+	texture_paths[14] = "bonus/textures/weapon_shooting_8.xpm";
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
 {
-	char	*texture_paths[8];
+	char	*texture_paths[15];
 	int		i;
 
 	init_texture_paths(texture_paths, parsing);
 	i = 0;
-	while (i < 8)
+	while (i < 15)
 	{
 		game->textures[i].img = mlx_xpm_file_to_image(game->mlx, \
 													texture_paths[i], \

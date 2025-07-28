@@ -70,8 +70,8 @@ BONUS_SRC = bonus/parsing/parsing_utils/alloc_matrix.c \
 		bonus/raycaster/calc_wall.c \
 		bonus/src/main.c \
 		bonus/raycaster/mini_map.c \
-		mandatory/parsing/parsing_utils/map_utils.c \
-		mandatory/parsing/parsing_utils/map_utils1.c
+		bonus/parsing/parsing_utils/map_utils.c \
+		bonus/parsing/parsing_utils/map_utils1.c
 
 OBJ = $(SRC:.c=.o)
 BONUS_OBJ = $(BONUS_SRC:.c=.o)

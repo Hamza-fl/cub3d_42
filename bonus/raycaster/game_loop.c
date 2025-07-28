@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 22:02:19 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/14 17:06:08 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/28 20:21:43 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,19 +53,46 @@ void	put_background(t_game *game)
 
 void	put_hands(t_game *game)
 {
-	static int	frame;
-	static int	count;
-	int			index;
-
-	count++;
-	if (count >= 20)
+	static int frame = 0;
+	static int timer = 0;
+	static int shooting = 0;
+	
+	if (game->keys.shot == 0)
 	{
-		frame++;
-		count = 0;
+		shooting = 0;
+		frame = 0;
+		timer = 0;
+		mlx_put_image_to_window(game->mlx, game->win, \
+			game->textures[5].img, 310, 160);
 	}
-	index = 4 + (frame % 3);
-	mlx_put_image_to_window(game->mlx, game->win, \
-		game->textures[index].img, 50, 20);
+	else
+	{
+		if (!shooting)
+		{
+			shooting = 1;
+			frame = 0;
+			timer = 0;
+		}
+		
+		if (shooting)
+		{
+			mlx_put_image_to_window(game->mlx, game->win,
+				game->textures[6 + frame].img, 310, 160);
+			
+			timer++;
+			if (timer >= 5)
+			{
+				timer = 0;
+				frame++;
+				if (frame >= 9)
+				{
+					game->keys.shot = 0;
+					shooting = 0;
+					frame = 0;
+				}
+			}
+		}
+	}
 }
 
 int	ft_game_loop(t_game *game)

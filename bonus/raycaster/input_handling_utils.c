@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 16:42:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/14 17:03:53 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/27 23:27:13 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 
 int	key_press(int keycode, t_game *game)
 {
-	if (keycode == 14)
-		game->keys.shot = 1;
-	else if (keycode == KEY_W)
+	if (keycode == KEY_W)
 		game->keys.w = 1;
 	else if (keycode == KEY_A)
 		game->keys.a = 1;
@@ -38,14 +36,14 @@ int	key_press(int keycode, t_game *game)
 			[(int)game->player.pos.x] != 'D')
 			game->door_status = 0;
 	}
+	if (keycode == 14)
+		game->keys.shot = 1;
 	return (0);
 }
 
 int	key_release(int keycode, t_game *game)
 {
-	if (keycode == 14)
-		game->keys.shot = 0;
-	else if (keycode == KEY_W)
+	if (keycode == KEY_W)
 		game->keys.w = 0;
 	else if (keycode == KEY_A)
 		game->keys.a = 0;
