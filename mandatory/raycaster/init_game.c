@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
+/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/13 15:00:52 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/30 08:22:26 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	init_textures(t_game *game, t_parsing *parsing)
 													&game->textures[i].height);
 		if (!game->textures[i].img)
 		{
-			print_error("Error: Could not load texture\n");
+			ft_print_error("Error: Could not load texture\n");
 			return (0);
 		}
 		game->textures[i].data = mlx_get_data_addr(game->textures[i].img, \

@@ -23,8 +23,21 @@ bool	is_door_valid(char **map_lines, int x, int y)
 	if (map_lines[y - 1][x] == '1' && map_lines[y + 1][x] == '1')
 		vertical_ok = true;
 	if (!horizontal_ok && !vertical_ok)
-		return (print_error("Error: Door is not between two walls!\n"), false);
+		return (ft_print_error("Error: Door is not between \
+two walls!\n"), false);
 	return (true);
+}
+
+void	free_textures(t_parsing *p)
+{
+	if (p->no_texture)
+		free(p->no_texture);
+	if (p->so_texture)
+		free(p->so_texture);
+	if (p->we_texture)
+		free(p->we_texture);
+	if (p->ea_texture)
+		free(p->ea_texture);
 }
 
 bool	ft_parsing(const char *filename, t_parsing *parsing)
@@ -37,11 +50,11 @@ bool	ft_parsing(const char *filename, t_parsing *parsing)
 	ft_initialisation(&tmp);
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
-		return (print_error("Error\nCannot open .cub file\n"), false);
-	if (!parse_header(fd, &tmp, &first_line))
-		return (close(fd), false, ft_malloc(0, 0));
-	if (!parse_map_and_allocate(fd, first_line, &tmp))
-		return (close(fd), false, ft_malloc(0, 0));
+		return (ft_print_error("Error\nCannot open .cub file\n"), false);
+	if (!ft_parse_header(fd, &tmp, &first_line))
+		return (free_textures(&tmp), close(fd), false);
+	if (!ft_parse_map(fd, first_line, &tmp))
+		return (free_textures(&tmp), close(fd), false);
 	close(fd);
 	*parsing = tmp;
 	return (true);

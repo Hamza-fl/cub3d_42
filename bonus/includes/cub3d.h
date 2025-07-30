@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
+/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:38:07 by asebban           #+#    #+#             */
-/*   Updated: 2025/07/30 04:43:50 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/30 13:38:46 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,7 +178,6 @@ bool	ft_parsing(const char *filename, t_parsing *parsing);
 bool	is_door_valid(char **map_lines, int x, int y);
 bool	is_texture_line(const char *line);
 bool	line_is_empty(const char *line);
-void	print_error(const char *msg);
 void	ft_free_split(char **split);
 bool	set_texture_path(char *line, t_parsing *p);
 bool	file_has_xpm_extension(const char *path);
@@ -219,5 +218,34 @@ int		init_player(t_game *game, t_parsing *parsing);
 int		key_press(int keycode, t_game *game);
 int		key_release(int keycode, t_game *game);
 int		select_texture(t_game *game);
+
+
+
+//------
+
+bool	ft_parsing(const char *filename, t_parsing *parsing);
+bool	is_texture_line(const char *line);
+bool	line_is_empty(const char *line);
+void	ft_initialisation(t_parsing *p);
+void	ft_print_error(const char *msg);
+void	ft_free_split(char **split);
+bool	set_texture_path(char *line, t_parsing *p);
+bool	file_has_xpm_extension(const char *path);
+bool	set_ceiling_color(char *line, t_parsing *p);
+bool	set_floor_color(char *line, t_parsing *p);
+bool	ft_str_isnumeric(const char *s);
+bool	split_rgb(const char *s, int rgb[3]);
+bool	ft_parse_header(int fd, t_parsing *parsing, char **first_line);
+bool	ft_collect(int fd, char *first_line,
+		char ***out_lines, int *num_lines);
+bool	validate_map(char **map_lines, int height, int width, t_parsing *p);
+bool	allocate_map_matrix(char **raw_map_lines, int map_line_count, \
+	int max_width, t_parsing *p);
+bool	ft_parse_map(int fd, char *first_map_line, t_parsing *p);
+bool	ft_parsing(const char *filename, t_parsing *parsing);
+bool	check_interior_leaks(char **map_lines, int height, int width);
+bool	scan_and_locate_player(char **map_lines, int height, \
+	int width, t_parsing *p);
+bool is_valide_map(char **map_lines, int height, int width, t_parsing *p);
 
 #endif
