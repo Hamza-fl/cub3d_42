@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:38:07 by asebban           #+#    #+#             */
-/*   Updated: 2025/07/27 21:29:08 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/30 04:43:50 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,13 +149,13 @@ typedef struct s_game
 	int			draw_start;
 	int			draw_end;
 	int			line_height;
-	t_texture	textures[15];
+	t_texture	textures[16];
 	int			floor_color;
 	int			ceiling_color;
 	char		**map;
+	int			**door_status;
 	int			map_width;
 	int			map_height;
-	int			door_status;
 	t_player	player;
 	t_ray		ray;
 	t_keys		keys;

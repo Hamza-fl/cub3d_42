@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 22:02:19 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/28 20:21:43 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/30 05:18:29 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,14 @@ void	put_hands(t_game *game)
 	}
 }
 
+void put_frame(t_game *game)
+{
+	// mlx_put_image_to_window(game->mlx, game->win, \
+	// 		game->textures[15].img, 100, 100);
+	(void)game;
+	return ;
+}
+
 int	ft_game_loop(t_game *game)
 {
 	if (!game->running)
@@ -105,5 +113,6 @@ int	ft_game_loop(t_game *game)
 	draw_minimap(game);
 	mlx_put_image_to_window(game->mlx, game->win, game->screen.img, 0, 0);
 	put_hands(game);
+	put_frame(game);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/27 21:28:57 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/30 04:46:56 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,16 +29,17 @@ void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
 	texture_paths[12] = "bonus/textures/weapon_shooting_6.xpm";
 	texture_paths[13] = "bonus/textures/weapon_shooting_7.xpm";
 	texture_paths[14] = "bonus/textures/weapon_shooting_8.xpm";
+	texture_paths[15] = "bonus/textures/test.xpm";
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
 {
-	char	*texture_paths[15];
+	char	*texture_paths[16];
 	int		i;
 
 	init_texture_paths(texture_paths, parsing);
 	i = 0;
-	while (i < 15)
+	while (i < 16)
 	{
 		game->textures[i].img = mlx_xpm_file_to_image(game->mlx, \
 													texture_paths[i], \
@@ -83,6 +84,22 @@ void	init_game_data(t_game *game, t_parsing *parsing)
 	game->door_status = 0;
 }
 
+void init_door_status(t_game *game)
+{
+    int i, j;
+    
+    // Allocate memory for door status array (same size as map)
+    game->door_status = malloc(sizeof(int *) * game->map_height);
+    for (i = 0; i < game->map_height; i++)
+    {
+        game->door_status[i] = malloc(sizeof(int) * game->map_width);
+        for (j = 0; j < game->map_width; j++)
+        {
+            game->door_status[i][j] = 0; // All doors start closed
+        }
+    }
+}
+
 int	ft_init_game(t_game *game, t_parsing *parsing)
 {
 	game->mlx = mlx_init();
@@ -105,6 +122,7 @@ int	ft_init_game(t_game *game, t_parsing *parsing)
 		return (0);
 	if (!init_textures(game, parsing))
 		return (0);
+	init_door_status(game); // need to protect if this fail
 	init_keys(&game->keys);
 	game->running = 1;
 	game->frame_time = 0;
