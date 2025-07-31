@@ -6,7 +6,7 @@
 /*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/30 13:38:51 by asebban          ###   ########.fr       */
+/*   Updated: 2025/07/31 23:21:42 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,10 @@ int	ft_init_game(t_game *game, t_parsing *parsing)
 {
 	game->mlx = mlx_init();
 	if (!game->mlx)
+	{
 		return (0);
+	}
+	
 	game->screen_height = SCREEN_HEIGHT;
 	game->screen_width = SCREEN_WIDTH;
 	game->win = mlx_new_window(game->mlx, game->screen_width, \
@@ -114,12 +117,15 @@ int	ft_init_game(t_game *game, t_parsing *parsing)
 	game->screen.img = mlx_new_image(game->mlx, game->screen_width, \
 									game->screen_height);
 	if (!game->screen.img)
+	{
 		return (0);
+	}
 	game->screen.data = mlx_get_data_addr(game->screen.img, &game->screen.bpp, \
 								&game->screen.line_len, &game->screen.endian);
 	init_game_data(game, parsing);
 	if (!init_player(game, parsing))
 		return (0);
+
 	if (!init_textures(game, parsing))
 		return (0);
 	init_door_status(game); // need to protect if this fail

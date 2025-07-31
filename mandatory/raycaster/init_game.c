@@ -6,7 +6,7 @@
 /*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/30 08:22:26 by asebban          ###   ########.fr       */
+/*   Updated: 2025/07/31 23:21:12 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,8 @@ int	init_textures(t_game *game, t_parsing *parsing)
 		if (!game->textures[i].img)
 		{
 			ft_print_error("Error: Could not load texture\n");
-			return (0);
+			
+			exit (0);
 		}
 		game->textures[i].data = mlx_get_data_addr(game->textures[i].img, \
 												&game->textures[i].bpp, \

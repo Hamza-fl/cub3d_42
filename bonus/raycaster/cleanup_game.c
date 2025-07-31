@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_game.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
+/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:00:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/27 21:07:40 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/31 23:23:19 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,10 @@ void	cleanup_game(t_game *game)
 	while (i < 6)
 	{
 		if (game->textures[i].img)
+		{
+			printf("dsaa");
 			mlx_destroy_image(game->mlx, game->textures[i].img);
+		}
 		i++;
 	}
 	if (game->screen.img)
