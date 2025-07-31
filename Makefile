@@ -3,7 +3,7 @@ BONUS_NAME = cub3d_bonus
 CC = cc 
 CFLAGS = -Wall -Wextra -Werror -Iincludes -I$(LIBFT_DIR)
 BONUS_CFLAGS = -Wall -Wextra -Werror -Iincludes -I$(BONUS_LIBFT_DIR)
-LDFLAGS = -lmlx -framework OpenGL -framework AppKit #-fsanitize=address -g
+LDFLAGS = -lmlx -framework OpenGL -framework AppKit -fsanitize=address -g
 
 # Mandatory libft
 LIBFT_DIR = mandatory/libft

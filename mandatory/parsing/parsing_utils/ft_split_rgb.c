@@ -37,7 +37,7 @@ static bool	validate_rgb_count(char **parts)
 		count++;
 	if (count != 3)
 	{
-		ft_print_error("Error\nRGB must have exactly 3 values");
+		ft_print_error("Error\nRGB must have exactly 3 values\n");
 		ft_free_split(parts);
 		return (false);
 	}
