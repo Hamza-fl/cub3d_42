@@ -44,7 +44,7 @@ int	main(int ac, char **argv)
 		return (EXIT_FAILURE);
 	}
 	if (!ft_parsing(argv[1], &p))
-		return (ft_print_error("Error :Parsing failed\n"), EXIT_FAILURE);
+		exit(1);
 	if (!ft_init_game(&g, &p))
 	{
 		ft_print_error("Error :Game initialization failed\n");
