@@ -6,15 +6,14 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/01 06:34:40 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/01 07:05:54 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-void	init_texture_paths(t_game *game, char *texture_paths[7], t_parsing *parsing)
+void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
 {
-	int	i;
 	texture_paths[NORTH_TEX] = parsing->no_texture;
 	texture_paths[SOUTH_TEX] = parsing->so_texture;
 	texture_paths[WEST_TEX] = parsing->we_texture;
@@ -31,12 +30,6 @@ void	init_texture_paths(t_game *game, char *texture_paths[7], t_parsing *parsing
 	texture_paths[13] = "bonus/textures/weapon_shooting_7.xpm";
 	texture_paths[14] = "bonus/textures/weapon_shooting_8.xpm";
 	texture_paths[15] = "bonus/textures/test.xpm";
-	i = 0;
-	while (i < 15)
-	{
-		game->textures[i].img = NULL;
-		i++;
-	}
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
@@ -44,7 +37,7 @@ int	init_textures(t_game *game, t_parsing *parsing)
 	char	*texture_paths[16];
 	int		i;
 
-	init_texture_paths(game, texture_paths, parsing);
+	init_texture_paths(texture_paths, parsing);
 	i = 0;
 	while (i < 16)
 	{
@@ -110,6 +103,13 @@ void init_door_status(t_game *game)
 
 int	ft_init_game(t_game *game, t_parsing *parsing)
 {
+	int	i;
+	i = 0;
+	while (i < 15)
+	{
+		game->textures[i].img = NULL;
+		i++;
+	}
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/01 05:10:02 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/01 07:06:39 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,11 @@
 
 void	init_texture_paths(t_game *game, char *texture_paths[7], t_parsing *parsing)
 {
-	int	i;
-
 	texture_paths[NORTH_TEX] = parsing->no_texture;
 	texture_paths[SOUTH_TEX] = parsing->so_texture;
 	texture_paths[WEST_TEX] = parsing->we_texture;
 	texture_paths[EAST_TEX] = parsing->ea_texture;
 	texture_paths[4] = "mandatory/textures/weapon_1.xpm";
-	i = 0;
-	while (i < 15)
-	{
-		game->textures[i].img = NULL;
-		i++;
-	}
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
@@ -82,6 +74,14 @@ void	init_game_data(t_game *game, t_parsing *parsing)
 
 int	ft_init_game(t_game *game, t_parsing *parsing)
 {
+	int	i;
+
+	i = 0;
+	while (i < 15)
+	{
+		game->textures[i].img = NULL;
+		i++;
+	}
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (0);
