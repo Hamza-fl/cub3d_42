@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:38:07 by asebban           #+#    #+#             */
-/*   Updated: 2025/07/30 13:38:46 by asebban          ###   ########.fr       */
+/*   Updated: 2025/08/01 05:30:18 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,6 +156,7 @@ typedef struct s_game
 	int			**door_status;
 	int			map_width;
 	int			map_height;
+	t_parsing	parsing;
 	t_player	player;
 	t_ray		ray;
 	t_keys		keys;
@@ -174,6 +175,8 @@ typedef struct s_scan
 	bool		*player_found;
 }	t_scan;
 
+void	clean_map_tex(t_game *game);
+void	free_textures(t_parsing *p);
 bool	ft_parsing(const char *filename, t_parsing *parsing);
 bool	is_door_valid(char **map_lines, int x, int y);
 bool	is_texture_line(const char *line);

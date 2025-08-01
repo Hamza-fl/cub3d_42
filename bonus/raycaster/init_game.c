@@ -3,17 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   init_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/31 23:21:42 by asebban          ###   ########.fr       */
+/*   Updated: 2025/08/01 05:23:02 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
+void	init_texture_paths(t_game *game, char *texture_paths[7], t_parsing *parsing)
 {
+	int	i;
 	texture_paths[NORTH_TEX] = parsing->no_texture;
 	texture_paths[SOUTH_TEX] = parsing->so_texture;
 	texture_paths[WEST_TEX] = parsing->we_texture;
@@ -30,6 +31,12 @@ void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
 	texture_paths[13] = "bonus/textures/weapon_shooting_7.xpm";
 	texture_paths[14] = "bonus/textures/weapon_shooting_8.xpm";
 	texture_paths[15] = "bonus/textures/test.xpm";
+	i = 0;
+	while (i < 15)
+	{
+		game->textures[i].img = NULL;
+		i++;
+	}
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
@@ -37,7 +44,7 @@ int	init_textures(t_game *game, t_parsing *parsing)
 	char	*texture_paths[16];
 	int		i;
 
-	init_texture_paths(texture_paths, parsing);
+	init_texture_paths(game, texture_paths, parsing);
 	i = 0;
 	while (i < 16)
 	{
@@ -45,8 +52,9 @@ int	init_textures(t_game *game, t_parsing *parsing)
 													texture_paths[i], \
 													&game->textures[i].width, \
 													&game->textures[i].height);
-		if (!game->textures[i].img)
+		if (1 == 1)
 		{
+			clean_map_tex(game);
 			ft_print_error("Error: Could not load texture\n");
 			return (0);
 		}
@@ -86,28 +94,25 @@ void	init_game_data(t_game *game, t_parsing *parsing)
 
 void init_door_status(t_game *game)
 {
-    int i, j;
-    
-    // Allocate memory for door status array (same size as map)
-    game->door_status = malloc(sizeof(int *) * game->map_height);
-    for (i = 0; i < game->map_height; i++)
-    {
-        game->door_status[i] = malloc(sizeof(int) * game->map_width);
-        for (j = 0; j < game->map_width; j++)
-        {
-            game->door_status[i][j] = 0; // All doors start closed
-        }
-    }
+	int i, j;
+	
+	// Allocate memory for door status array (same size as map)
+	game->door_status = malloc(sizeof(int *) * game->map_height);
+	for (i = 0; i < game->map_height; i++)
+	{
+		game->door_status[i] = malloc(sizeof(int) * game->map_width);
+		for (j = 0; j < game->map_width; j++)
+		{
+			game->door_status[i][j] = 0; // All doors start closed
+		}
+	}
 }
 
 int	ft_init_game(t_game *game, t_parsing *parsing)
 {
 	game->mlx = mlx_init();
 	if (!game->mlx)
-	{
 		return (0);
-	}
-	
 	game->screen_height = SCREEN_HEIGHT;
 	game->screen_width = SCREEN_WIDTH;
 	game->win = mlx_new_window(game->mlx, game->screen_width, \
@@ -117,15 +122,12 @@ int	ft_init_game(t_game *game, t_parsing *parsing)
 	game->screen.img = mlx_new_image(game->mlx, game->screen_width, \
 									game->screen_height);
 	if (!game->screen.img)
-	{
 		return (0);
-	}
 	game->screen.data = mlx_get_data_addr(game->screen.img, &game->screen.bpp, \
 								&game->screen.line_len, &game->screen.endian);
 	init_game_data(game, parsing);
 	if (!init_player(game, parsing))
 		return (0);
-
 	if (!init_textures(game, parsing))
 		return (0);
 	init_door_status(game); // need to protect if this fail

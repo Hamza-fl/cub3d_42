@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 16:42:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/30 03:15:01 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/07/31 22:50:07 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,10 @@ int find_nearest_door(t_game *game, int *door_x, int *door_y)
 
 int player_inside_door(t_game *game, int door_x, int door_y)
 {
-    float margin;
-
-	margin = 0.3;
-    return (game->player.pos.x >= door_x + margin && 
-            game->player.pos.x <= door_x + 1 - margin &&
-            game->player.pos.y >= door_y + margin && 
-            game->player.pos.y <= door_y + 1 - margin);
+    return (game->player.pos.x >= door_x && 
+            game->player.pos.x <= door_x + 1 &&
+            game->player.pos.y >= door_y && 
+            game->player.pos.y <= door_y + 1);
 }
 
 int	key_press(int keycode, t_game *game)

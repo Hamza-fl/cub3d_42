@@ -26,11 +26,18 @@ int	mouse_move(int x, int y, t_game *game)
 	return (0);
 }
 
+
+void	_free()
+{
+	system("leaks cub3d_bonus");
+}
+
 int	main(int ac, char **argv)
 {
 	t_parsing	p;
 	t_game		g;
 
+	atexit(_free);
 	if (ac != 2)
 	{
 		ft_print_error("Error :Usage: ./cub3D <map.cub>\n");

@@ -3,22 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   init_game.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/07/31 23:21:12 by asebban          ###   ########.fr       */
+/*   Updated: 2025/08/01 05:10:02 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
+void	init_texture_paths(t_game *game, char *texture_paths[7], t_parsing *parsing)
 {
+	int	i;
+
 	texture_paths[NORTH_TEX] = parsing->no_texture;
 	texture_paths[SOUTH_TEX] = parsing->so_texture;
 	texture_paths[WEST_TEX] = parsing->we_texture;
 	texture_paths[EAST_TEX] = parsing->ea_texture;
 	texture_paths[4] = "mandatory/textures/weapon_1.xpm";
+	i = 0;
+	while (i < 15)
+	{
+		game->textures[i].img = NULL;
+		i++;
+	}
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
@@ -26,7 +34,7 @@ int	init_textures(t_game *game, t_parsing *parsing)
 	char	*texture_paths[5];
 	int		i;
 
-	init_texture_paths(texture_paths, parsing);
+	init_texture_paths(game, texture_paths, parsing);
 	i = 0;
 	while (i < 5)
 	{
