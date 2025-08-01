@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:00:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/01 05:32:51 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/01 05:56:50 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,16 +49,44 @@ void	cleanup_game(t_game *game)
 	game->mlx = NULL;
 }
 
-void	clean_map_tex(t_game *game)
+void clean_map_tex(t_game *game, t_parsing *parsing)
 {
-	int	i;
+    int i;
 
-	i = 0;
-	while (game->map[i])
-	{
-		free(game->map[i]);
-		i++;
+    if (!game)
+        return ;
+    if (game->map)
+    {
+        i = 0;
+        while (game->map[i])
+        {
+            free(game->map[i]);
+            i++;
+        }
+        free(game->map);
+        game->map = NULL;
+    }
+	if (parsing)
+    {
+        if (parsing->we_texture)
+        {
+            free(parsing->we_texture);
+            parsing->we_texture = NULL;
+        }
+        if (parsing->no_texture)
+        {
+            free(parsing->no_texture);
+            parsing->no_texture = NULL;
+        }
+        if (parsing->so_texture)
+        {
+            free(parsing->so_texture);
+            parsing->so_texture = NULL;
+        }
+        if (parsing->ea_texture)
+        {
+            free(parsing->ea_texture);
+            parsing->ea_texture = NULL;
+        }
 	}
-	free(game->map);
-	free_textures(&game->parsing);
 }

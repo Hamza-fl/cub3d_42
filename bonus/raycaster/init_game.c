@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/01 05:23:02 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/01 05:55:33 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	init_textures(t_game *game, t_parsing *parsing)
 													&game->textures[i].height);
 		if (1 == 1)
 		{
-			clean_map_tex(game);
+			clean_map_tex(game, parsing);
 			ft_print_error("Error: Could not load texture\n");
 			return (0);
 		}
