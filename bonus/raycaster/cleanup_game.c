@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:00:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/01 05:56:50 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/01 06:35:49 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	cleanup_game(t_game *game)
 		}
 		i++;
 	}
-	if (game->screen.img) 
+	if (game->screen.img)
 	{
 		mlx_destroy_image(game->mlx, game->screen.img);
 		game->screen.img = NULL;
@@ -46,6 +46,7 @@ void	cleanup_game(t_game *game)
 		mlx_destroy_window(game->mlx, game->win);
 		game->win = NULL;
 	}
+	free(game->mlx);
 	game->mlx = NULL;
 }
 
