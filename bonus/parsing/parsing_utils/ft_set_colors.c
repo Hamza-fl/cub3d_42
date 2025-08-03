@@ -60,7 +60,7 @@ bool	set_floor_color(char *line, t_parsing *p)
 	ptr = line + 1;
 	while (*ptr == ' ' || *ptr == '\t')
 		ptr++;
-	ptr = ft_strtrim(ptr, "\n"); // 🧠 Trim newline!
+	ptr = ft_strtrim(ptr, "\n "); // 🧠 Trim newline!
 
 	if (!ptr)
 		return (false);
@@ -93,7 +93,7 @@ bool	set_ceiling_color(char *line, t_parsing *p)
 	ptr = line + 1;
 	while (*ptr == ' ' || *ptr == '\t')
 		ptr++;
-	trimmed = ft_strtrim(ptr, "\n");
+	trimmed = ft_strtrim(ptr, "\n ");
 	if (!trimmed)
 		return (false);
 

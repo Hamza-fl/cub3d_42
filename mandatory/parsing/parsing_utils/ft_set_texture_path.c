@@ -27,6 +27,33 @@ void	ft_free_split(char **split)
 	free(split);
 }
 
+// static bool	assign_texture(char **dest, const char *path)
+// {
+// 	char	*trimmed;
+// 	int		fd;
+
+// 	if (*dest != NULL)
+// 		return (ft_print_error("Error\nDuplicate texture path\n"), false);
+// 	trimmed = ft_strtrim(path, " \t\n");
+// 	if (!trimmed)
+// 		return (ft_print_error("Error\nft_strtrim failed\n"), false);
+// 	if (!file_has_xpm_extension(trimmed))
+// 	{
+// 		(ft_print_error("Error\nTexture missing \".xpm\"\n"), free(trimmed));
+// 		return (false);
+// 	}
+// 	fd = open(trimmed, O_RDONLY);
+// 	if (fd < 0)
+// 		return (ft_print_error("Error\nCannot open texture file\n"), false);
+// 	close(fd);
+// 	*dest = ft_strdup(trimmed);
+// 	free(trimmed);
+// 	if (!*dest)
+// 		return (ft_print_error("Error\nft_strdup failed"), false);
+// 	return (true);
+// }
+
+
 static bool	assign_texture(char **dest, const char *path)
 {
 	char	*trimmed;
@@ -44,7 +71,7 @@ static bool	assign_texture(char **dest, const char *path)
 	}
 	fd = open(trimmed, O_RDONLY);
 	if (fd < 0)
-		return (ft_print_error("Error\nCannot open texture file\n"), false);
+		return (free(trimmed), ft_print_error("Error\nCannot open texture file\n"), false);
 	close(fd);
 	*dest = ft_strdup(trimmed);
 	free(trimmed);
