@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:38:07 by asebban           #+#    #+#             */
-/*   Updated: 2025/08/01 06:06:57 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/04 01:17:15 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -249,5 +249,8 @@ bool	check_interior_leaks(char **map_lines, int height, int width);
 bool	scan_and_locate_player(char **map_lines, int height, \
 	int width, t_parsing *p);
 bool is_valide_map(char **map_lines, int height, int width, t_parsing *p);
-
+void	free_door_status(t_game *game, int rows);
+void	init_keys(t_keys *keys, t_game *game);
+void	handle_door_interaction(t_game *game);
+void	calculate_corners(t_vector new_pos, int corners[4][2]);
 #endif
