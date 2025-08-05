@@ -6,7 +6,7 @@
 /*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/24 12:48:55 by asebban           #+#    #+#             */
-/*   Updated: 2024/11/05 09:00:04 by asebban          ###   ########.fr       */
+/*   Updated: 2025/08/05 05:45:52 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	signe_char(char c)
 	return (1);
 }
 
-int	ft_atoi(const char *str)
+long	ft_atoi(const char *str)
 {
 	int				i;
 	int				signe;
@@ -59,5 +59,5 @@ int	ft_atoi(const char *str)
 		result = (result * 10) + (str[i] - '0');
 		i++;
 	}
-	return ((int)(result * signe));
+	return ((result * signe));
 }
