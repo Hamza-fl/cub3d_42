@@ -96,8 +96,8 @@ bool	ft_parse_header(int fd, t_parsing *parsing, char **first_line)
 		line = ft_readline(fd);
 	}
 	if (count < 6)
-		return (ft_print_error("Error\nNot all textures/colors provided.\n"),
-			free(line), false);
+		return (ft_print_error("Error\nNot all textures/colors provided.\n"), \
+false);
 	if (!*first_line)
 		return (ft_print_error("Error\nUnexpected EOF before map.\n"),
 			free(line), false);
