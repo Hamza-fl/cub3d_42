@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cleanup_game.c                                     :+:      :+:    :+:   */
+/*   cleanup_game_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:00:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/04 00:49:43 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 03:15:20 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,30 @@ int	close_game(t_game *game)
 	cleanup_game(game);
 	exit(EXIT_SUCCESS);
 	return (0);
+}
+
+void	cleanup_parsing_and_doors(t_game *game)
+{
+	int	i;
+
+	if (game->parsing->we_texture)
+		free(game->parsing->we_texture);
+	if (game->parsing->no_texture)
+		free(game->parsing->no_texture);
+	if (game->parsing->so_texture)
+		free(game->parsing->so_texture);
+	if (game->parsing->ea_texture)
+		free(game->parsing->ea_texture);
+	if (game->door_status)
+	{
+		i = 0;
+		while (i < SCREEN_HEIGHT)
+		{
+			free(game->door_status[i]);
+			i++;
+		}
+		free(game->door_status);
+	}
 }
 
 void	cleanup_game(t_game *game)
@@ -37,36 +61,14 @@ void	cleanup_game(t_game *game)
 		mlx_destroy_image(game->mlx, game->screen.img);
 	if (game->win)
 		mlx_destroy_window(game->mlx, game->win);
-	free(game->mlx);
-}
-
-void	clean_map_tex(t_game *game, t_parsing *parsing)
-{
-	int	i;
-
-	if (!game)
-		return ;
 	if (game->map)
 	{
-		i = 0;
-		while (game->map[i])
-		{
+		i = -1;
+		while (game->map[++i])
 			free(game->map[i]);
-			i++;
-		}
 		free(game->map);
 	}
-	if (parsing)
-	{
-		if (parsing->we_texture)
-			free(parsing->we_texture);
-		if (parsing->no_texture)
-			free(parsing->no_texture);
-		if (parsing->so_texture)
-			free(parsing->so_texture);
-		if (parsing->ea_texture)
-			free(parsing->ea_texture);
-	}
+	cleanup_parsing_and_doors(game);
 }
 
 void	free_door_status(t_game *game, int rows)

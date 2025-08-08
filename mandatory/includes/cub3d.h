@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:33:39 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/04 11:31:05 by asebban          ###   ########.fr       */
+/*   Updated: 2025/08/08 03:29:50 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,6 +165,7 @@ typedef struct s_game
 	int			running;
 	double		frame_time;
 	double		old_time;
+	t_parsing	*parsing;
 }	t_game;
 
 //Parsing_utils
@@ -183,11 +184,9 @@ bool	split_rgb(const char *s, int rgb[3]);
 bool	ft_parse_header(int fd, t_parsing *parsing, char **first_line);
 bool	ft_collect(int fd, char *first_line, \
 char ***out_lines, int *num_lines);
-bool	validate_map(char **map_lines, int height, int width, t_parsing *p);
 bool	allocate_map_matrix(char **raw_map_lines, int map_line_count, \
 	int max_width, t_parsing *p);
 bool	ft_parse_map(int fd, char *first_map_line, t_parsing *p);
-bool	ft_parsing(const char *filename, t_parsing *parsing);
 bool	check_interior_leaks(char **map_lines, int height, int width);
 bool	scan_and_locate_player(char **map_lines, int height, \
 	int width, t_parsing *p);
@@ -211,8 +210,6 @@ void	calc_player_to_wall(t_game *game);
 void	calc_wall_line(t_game *game);
 void	rotate_player(t_game *game, double angle);
 int		select_texture(t_game *game);
-int		key_press(int keycode, t_game *game);
-int		key_release(int keycode, t_game *game);
 int		init_player(t_game *game, t_parsing *parsing);
 
 #endif

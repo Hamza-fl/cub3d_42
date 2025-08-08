@@ -38,6 +38,7 @@ int	main(int ac, char **argv)
 	}
 	if (!ft_parsing(argv[1], &p))
 		exit(1);
+	g.parsing = &p;
 	if (!ft_init_game(&g, &p))
 	{
 		ft_print_error("Error :Game initialization failed\n");

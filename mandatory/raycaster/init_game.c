@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/04 01:18:31 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 03:32:26 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,7 @@ int	init_textures(t_game *game, t_parsing *parsing)
 													&game->textures[i].width, \
 													&game->textures[i].height);
 		if (!game->textures[i].img)
-		{
-			ft_print_error("Error: Could not load texture\n");
-			exit (0);
-		}
+			return (0);
 		game->textures[i].data = mlx_get_data_addr(game->textures[i].img, \
 												&game->textures[i].bpp, \
 												&game->textures[i].line_len, \
@@ -77,6 +74,12 @@ void	init_game_data(t_game *game, t_parsing *parsing)
 		game->textures[i].img = NULL;
 		i++;
 	}
+	game->screen.img = NULL;
+	game->win = NULL;
+	game->parsing->we_texture = NULL;
+	game->parsing->no_texture = NULL;
+	game->parsing->so_texture = NULL;
+	game->parsing->ea_texture = NULL;
 }
 
 int	ft_init_game(t_game *game, t_parsing *parsing)
