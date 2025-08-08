@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:00:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/08 03:15:20 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 04:31:23 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	cleanup_parsing_and_doors(t_game *game)
 	if (game->door_status)
 	{
 		i = 0;
-		while (i < SCREEN_HEIGHT)
+		while (i < game->map_height)
 		{
 			free(game->door_status[i]);
 			i++;
