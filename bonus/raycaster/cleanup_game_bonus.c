@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:00:00 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/08 04:31:23 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 07:50:59 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ void	cleanup_parsing_and_doors(t_game *game)
 		}
 		free(game->door_status);
 	}
+	exit(1);
 }
 
 void	cleanup_game(t_game *game)

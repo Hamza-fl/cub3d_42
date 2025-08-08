@@ -33,7 +33,7 @@ int	main(int ac, char **argv)
 
 	if (ac != 2)
 	{
-		ft_print_error("Error :Usage: ./cub3D <map.cub>\n");
+		ft_print_error("Error\n:Usage: ./cub3D <map.cub>\n");
 		return (EXIT_FAILURE);
 	}
 	if (!ft_parsing(argv[1], &p))
@@ -41,7 +41,7 @@ int	main(int ac, char **argv)
 	g.parsing = &p;
 	if (!ft_init_game(&g, &p))
 	{
-		ft_print_error("Error :Game initialization failed\n");
+		ft_print_error("Error\n:Game initialization failed\n");
 		return (cleanup_game(&g), EXIT_FAILURE);
 	}
 	mlx_hook(g.win, 2, 1L << 0, key_press, &g);
