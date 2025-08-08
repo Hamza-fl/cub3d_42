@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
+/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:38:07 by asebban           #+#    #+#             */
-/*   Updated: 2025/08/08 04:22:41 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 05:30:56 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,11 +30,12 @@ typedef struct s_line_node
 	struct s_line_node	*next;
 }	t_line_node;
 
+# define PLAYER_SQUARE_SIZE 4
 # define MINI_MAP_WINDOW_WIDTH 20
 # define MINI_MAP_WINDOW_HEIGHT 20
 # define MINI_TILE_SIZE 5
 # define MINI_MAP_OFFSET_X 10
-# define MINI_MAP_OFFSET_Y 10
+# define MINI_MAP_OFFSET_Y 15
 # define KEY_ESC 53
 # define KEY_W 13
 # define KEY_S 1
