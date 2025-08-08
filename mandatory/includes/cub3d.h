@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
+/*   By: asebban <asebban@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/14 17:33:39 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/08 03:29:50 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 08:08:27 by asebban          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,7 +168,6 @@ typedef struct s_game
 	t_parsing	*parsing;
 }	t_game;
 
-//Parsing_utils
 bool	ft_parsing(const char *filename, t_parsing *parsing);
 bool	is_texture_line(const char *line);
 bool	line_is_empty(const char *line);
@@ -191,8 +190,6 @@ bool	check_interior_leaks(char **map_lines, int height, int width);
 bool	scan_and_locate_player(char **map_lines, int height, \
 	int width, t_parsing *p);
 bool	is_valide_map(char **map_lines, int height, int width, t_parsing *p);
-
-//raycaster
 int		ft_init_game(t_game *game, t_parsing *parsing);
 int		ft_game_loop(t_game *game);
 void	cleanup_game(t_game *game);
