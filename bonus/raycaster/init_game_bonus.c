@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/08 03:00:35 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 04:25:39 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,16 @@ void	init_texture_paths(char *texture_paths[7], t_parsing *parsing)
 	texture_paths[12] = "bonus/textures/weapon_shooting_6.xpm";
 	texture_paths[13] = "bonus/textures/weapon_shooting_7.xpm";
 	texture_paths[14] = "bonus/textures/weapon_shooting_8.xpm";
-	texture_paths[15] = "bonus/textures/test.xpm";
 }
 
 int	init_textures(t_game *game, t_parsing *parsing)
 {
-	char	*texture_paths[16];
+	char	*texture_paths[15];
 	int		i;
 
 	init_texture_paths(texture_paths, parsing);
 	i = 0;
-	while (i < 16)
+	while (i < 15)
 	{
 		game->textures[i].img = mlx_xpm_file_to_image(game->mlx, \
 													texture_paths[i], \
@@ -76,10 +75,6 @@ void	init_game_data(t_game *game, t_parsing *parsing)
 	}
 	game->screen.img = NULL;
 	game->win = NULL;
-	game->parsing->we_texture = NULL;
-	game->parsing->no_texture = NULL;
-	game->parsing->so_texture = NULL;
-	game->parsing->ea_texture = NULL;
 }
 
 int	init_door_status(t_game *game)

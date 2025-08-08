@@ -6,7 +6,7 @@
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 21:02:03 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/08 03:32:26 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 04:26:33 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,10 +76,6 @@ void	init_game_data(t_game *game, t_parsing *parsing)
 	}
 	game->screen.img = NULL;
 	game->win = NULL;
-	game->parsing->we_texture = NULL;
-	game->parsing->no_texture = NULL;
-	game->parsing->so_texture = NULL;
-	game->parsing->ea_texture = NULL;
 }
 
 int	ft_init_game(t_game *game, t_parsing *parsing)
