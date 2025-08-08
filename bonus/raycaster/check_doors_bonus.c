@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   check_doors.c                                      :+:      :+:    :+:   */
+/*   check_doors_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hfalati <hfalati@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/04 01:10:17 by hfalati           #+#    #+#             */
-/*   Updated: 2025/08/04 01:15:14 by hfalati          ###   ########.fr       */
+/*   Updated: 2025/08/08 06:24:50 by hfalati          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,16 @@ int	search_door_area(t_game *game, int player_x, int player_y,
 	int		check_y;
 	float	range;
 
-	range = 1.5;
-	dy = -3;
+	1 && (range = 1.5, dy = -3);
 	while (++dy <= 2)
 	{
 		dx = -2;
 		while (dx <= 2)
 		{
-			check_x = player_x + dx;
-			check_y = player_y + dy;
-			if (is_valid_door(game, check_x, check_y, range))
+			1 && (check_x = player_x + dx, check_y = player_y + dy);
+			if (check_x == player_x && check_y == player_y)
+				;
+			else if (is_valid_door(game, check_x, check_y, range))
 			{
 				door_coords[0] = check_x;
 				door_coords[1] = check_y;
